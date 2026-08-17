@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMARA Spa & Bienestar — Desconexión de Lujo</title>
+  <meta name="description" content="Spa y centro de bienestar premium: masajes terapéuticos, tratamientos faciales, hidroterapia y ritos en pareja. Agenda tu experiencia por WhatsApp.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/solid.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>[data-reveal] { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+
+  <!-- ============ HEADER (glassmorphism flotante) ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="navbar__brand">AMARA <span>Spa &amp; Bienestar</span></a>
+
+      <nav class="navbar__nav" id="navMenu">
+        <a href="#servicios">Servicios</a>
+        <a href="#masajes">Masajes</a>
+        <a href="#experiencias">Experiencias</a>
+        <a href="#reservas">Reservas</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button type="button" class="btn btn--primary" data-open-booking>Reservar Cita</button>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero__texture" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <p class="eyebrow">Spa &amp; Centro de Bienestar</p>
+      <h1>Un paréntesis de calma, diseñado para ti.</h1>
+      <p class="hero__sub">Masajes terapéuticos, rituales faciales e hidroterapia en un espacio pensado para que el tiempo se detenga. Lujo silencioso, cuidado real.</p>
+      <button type="button" class="btn btn--primary btn--lg" data-open-booking>Agendar Experiencia</button>
+    </div>
+  </section>
+
+  <!-- ============ SERVICIOS / MASAJES ============ -->
+  <section class="section" id="servicios">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">Menú de Servicios</p>
+        <h2 id="masajes">Encuentra tu experiencia</h2>
+        <p class="section__disclaimer">[DATOS DE EJEMPLO] Catálogo, duraciones y precios ilustrativos — pendiente de confirmar con el spa antes de publicar.</p>
+      </div>
+
+      <div class="filters" data-reveal>
+        <div class="filter-tabs">
+          <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="masajes">Masajes</button>
+          <button type="button" class="filter-btn" data-filter="faciales">Faciales</button>
+          <button type="button" class="filter-btn" data-filter="hidroterapia">Hidroterapia</button>
+          <button type="button" class="filter-btn" data-filter="pareja">En Pareja</button>
+        </div>
+        <div class="filter-duration">
+          <label for="durationFilter">Duración</label>
+          <select id="durationFilter">
+            <option value="all">Cualquier duración</option>
+            <option value="0-60">Hasta 60 min</option>
+            <option value="61-90">60 – 90 min</option>
+            <option value="91-999">Más de 90 min</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="empty-results" id="emptyResults" hidden>No hay servicios que coincidan con este filtro.</p>
+
+      <div class="service-grid" id="serviceGrid">
+
+        <article class="service-card" data-category="masajes" data-duration="60" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-spa" aria-hidden="true"></i></div>
+          <h3>Masaje Relajante Clásico</h3>
+          <p>Técnica sueca de presión suave para liberar tensión acumulada y recuperar equilibrio.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span><span class="service-card__price">L 950</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Masaje Relajante Clásico" data-duration="60 min" data-price="L 950">Reservar</button>
+        </article>
+
+        <article class="service-card" data-category="masajes" data-duration="90" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-hand-holding-medical" aria-hidden="true"></i></div>
+          <h3>Masaje de Tejido Profundo</h3>
+          <p>Presión firme y dirigida para contracturas y tensión muscular crónica.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 90 min</span><span class="service-card__price">L 1,350</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Masaje de Tejido Profundo" data-duration="90 min" data-price="L 1,350">Reservar</button>
+        </article>
+
+        <article class="service-card" data-category="masajes" data-duration="75" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-fire" aria-hidden="true"></i></div>
+          <h3>Masaje con Piedras Calientes</h3>
+          <p>Piedras volcánicas templadas que profundizan la relajación muscular y mental.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 75 min</span><span class="service-card__price">L 1,150</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Masaje con Piedras Calientes" data-duration="75 min" data-price="L 1,150">Reservar</button>
+        </article>
+
+        <article class="service-card" data-category="faciales" data-duration="60" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-face-smile" aria-hidden="true"></i></div>
+          <h3>Limpieza Facial Profunda</h3>
+          <p>Extracción, exfoliación e hidratación para piel visiblemente renovada.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span><span class="service-card__price">L 850</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Limpieza Facial Profunda" data-duration="60 min" data-price="L 850">Reservar</button>
+        </article>
+
+        <article class="service-card" data-category="faciales" data-duration="75" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-gem" aria-hidden="true"></i></div>
+          <h3>Facial Anti-Edad con Colágeno</h3>
+          <p>Tratamiento reafirmante con activos de colágeno para piel madura.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 75 min</span><span class="service-card__price">L 1,250</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Facial Anti-Edad con Colágeno" data-duration="75 min" data-price="L 1,250">Reservar</button>
+        </article>
+
+        <article class="service-card" data-category="faciales" data-duration="30" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
+          <h3>Hidratación Facial Express</h3>
+          <p>Ideal antes de un evento — luminosidad inmediata en poco tiempo.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 30 min</span><span class="service-card__price">L 550</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Hidratación Facial Express" data-duration="30 min" data-price="L 550">Reservar</button>
+        </article>
+
+        <article class="service-card" data-category="hidroterapia" data-duration="90" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
+          <h3>Circuito de Hidroterapia Completo</h3>
+          <p>Recorrido de piscinas de contraste, chorros y camas de burbujas.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 90 min</span><span class="service-card__price">L 1,100</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Circuito de Hidroterapia Completo" data-duration="90 min" data-price="L 1,100">Reservar</button>
+        </article>
+
+        <article class="service-card" data-category="hidroterapia" data-duration="45" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-smog" aria-hidden="true"></i></div>
+          <h3>Sauna + Vapor</h3>
+          <p>Calor seco y húmedo en secuencia para desintoxicar y relajar.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 45 min</span><span class="service-card__price">L 650</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Sauna + Vapor" data-duration="45 min" data-price="L 650">Reservar</button>
+        </article>
+
+        <article class="service-card" data-category="hidroterapia" data-duration="60" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-bath" aria-hidden="true"></i></div>
+          <h3>Ritual de Baño de Inmersión</h3>
+          <p>Baño aromático con sales minerales y aceites esenciales.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span><span class="service-card__price">L 900</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Ritual de Baño de Inmersión" data-duration="60 min" data-price="L 900">Reservar</button>
+        </article>
+
+        <article class="service-card" data-category="pareja" data-duration="60" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></div>
+          <h3>Masaje en Pareja Relajante</h3>
+          <p>Dos camillas, una misma sala — relajación compartida de inicio a fin.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 60 min</span><span class="service-card__price">L 2,100</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Masaje en Pareja Relajante" data-duration="60 min" data-price="L 2,100">Reservar</button>
+        </article>
+
+        <article class="service-card" data-category="pareja" data-duration="120" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i></div>
+          <h3>Ritual Romántico Spa Día</h3>
+          <p>Circuito completo de bienestar en pareja con detalles especiales incluidos.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 120 min</span><span class="service-card__price">L 3,400</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Ritual Romántico Spa Día" data-duration="120 min" data-price="L 3,400">Reservar</button>
+        </article>
+
+        <article class="service-card" data-category="pareja" data-duration="150" data-reveal>
+          <div class="service-card__icon"><i class="fa-solid fa-hot-tub-person" aria-hidden="true"></i></div>
+          <h3>Experiencia Pareja: Hidroterapia + Masaje</h3>
+          <p>Lo mejor de ambos mundos en una sola reserva extendida para dos.</p>
+          <div class="service-card__meta"><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 150 min</span><span class="service-card__price">L 3,900</span></div>
+          <button type="button" class="btn btn--outline btn--block" data-book-service data-name="Experiencia Pareja: Hidroterapia + Masaje" data-duration="150 min" data-price="L 3,900">Reservar</button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCIAS / TESTIMONIOS ============ -->
+  <section class="section section--surface" id="experiencias">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">Experiencias</p>
+        <h2>Lo que sienten quienes nos visitan</h2>
+        <p class="section__disclaimer">Contenido de demostración con fines ilustrativos — no corresponde a clientes reales.</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <article class="testimonial-card" data-reveal>
+          <i class="fa-solid fa-quote-left testimonial-card__mark" aria-hidden="true"></i>
+          <p>"Desde que entras, el ritmo cambia. Salí del masaje de tejido profundo sintiendo el cuerpo diez años más joven."</p>
+          <span class="testimonial-card__author">— Huésped de AMARA</span>
+        </article>
+        <article class="testimonial-card" data-reveal>
+          <i class="fa-solid fa-quote-left testimonial-card__mark" aria-hidden="true"></i>
+          <p>"El circuito de hidroterapia es exactamente lo que necesitaba después de meses sin desconectar de verdad."</p>
+          <span class="testimonial-card__author">— Huésped de AMARA</span>
+        </article>
+        <article class="testimonial-card" data-reveal>
+          <i class="fa-solid fa-quote-left testimonial-card__mark" aria-hidden="true"></i>
+          <p>"Llevamos a mi esposo al ritual en pareja por nuestro aniversario. Ya es tradición cada año."</p>
+          <span class="testimonial-card__author">— Huésped de AMARA</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESERVAS / CONTACTO ============ -->
+  <section class="section" id="reservas">
+    <div class="container">
+      <div class="reservas-panel" data-reveal>
+        <p class="eyebrow eyebrow--dark">Reservas</p>
+        <h2>Reserva tu momento de calma</h2>
+        <p>Escríbenos por WhatsApp o usa el cotizador de citas para armar tu experiencia ideal.</p>
+        <div class="reservas-panel__actions">
+          <button type="button" class="btn btn--primary" data-open-booking>Abrir Cotizador de Citas</button>
+          <a href="https://wa.me/50400000000?text=Hola%20AMARA%2C%20quisiera%20reservar%20una%20cita" class="btn btn--whatsapp" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Escribir por WhatsApp
+          </a>
+        </div>
+        <p class="section__disclaimer">[PENDIENTE: Confirmar dirección, horario y teléfono reales del spa]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="navbar__brand">AMARA <span>Spa &amp; Bienestar</span></div>
+        <p>Un paréntesis de calma, diseñado para ti.</p>
+      </div>
+      <div class="footer__links">
+        <h4>Navegación</h4>
+        <a href="#servicios">Servicios</a>
+        <a href="#experiencias">Experiencias</a>
+        <a href="#reservas">Reservas</a>
+      </div>
+      <div class="footer__contact">
+        <h4>Contacto</h4>
+        <span class="pending">[PENDIENTE: Dirección real]</span>
+        <span class="pending">[PENDIENTE: Teléfono real]</span>
+        <span class="pending">[PENDIENTE: Redes sociales reales]</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 AMARA Spa &amp; Bienestar. Todos los derechos reservados. Sitio web creado por RubioWorz — Agencia Web Premium.</p>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL: COTIZADOR DE CITAS ============ -->
+  <div class="modal-overlay" id="bookingOverlay"></div>
+  <div class="booking-modal" id="bookingModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Cotizador de citas">
+    <button type="button" class="booking-modal__close" id="bookingClose" aria-label="Cerrar">&times;</button>
+    <div class="booking-modal__body">
+      <p class="eyebrow">Cotizador de Citas</p>
+      <h3>Arma tu experiencia</h3>
+
+      <label for="bookingService">Servicio</label>
+      <select id="bookingService">
+        <option value="">Selecciona un servicio</option>
+      </select>
+
+      <div class="booking-modal__row">
+        <div>
+          <label for="bookingDate">Fecha preferida</label>
+          <input type="date" id="bookingDate">
+        </div>
+        <div>
+          <label for="bookingTime">Hora preferida</label>
+          <input type="time" id="bookingTime">
+        </div>
+      </div>
+
+      <label for="bookingName">Nombre completo</label>
+      <input type="text" id="bookingName" placeholder="Tu nombre">
+
+      <label for="bookingNotes">Notas adicionales (opcional)</label>
+      <textarea id="bookingNotes" rows="3" placeholder="Ej. primera visita, alguna molestia particular"></textarea>
+
+      <div class="booking-modal__summary" id="bookingSummary">Selecciona un servicio para ver el resumen.</div>
+
+      <button type="button" class="btn btn--whatsapp btn--block" id="bookingSubmit" disabled>
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Confirmar por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <a href="https://wa.me/50400000000?text=Hola%20AMARA%2C%20quisiera%20reservar%20una%20cita"
+     class="fab-whatsapp" aria-label="Chatear por WhatsApp" target="_blank" rel="noopener">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
